@@ -11,15 +11,14 @@ Build a mobile-first, offline-ready LingoLearn prototype using React, Chakra UI,
 
 **Language/Version**: TypeScript 5.x, React 18+
 **Primary Dependencies**: 
-- Chakra UI v2 (Theming, Layout)
+- Chakra UI v3 (Theming, Layout, Dark Mode support)
 - Framer Motion (Gestures, Animations)
 - react-window (Virtual Scrolling)
-- Zustand (State Management)
-**Storage**: LocalStorage (Offline-first persistence)
-**Testing**: Vitest + React Testing Library
+- Zustand (State Management, Persistence middleware)
+**Storage**: LocalStorage (Offline-first persistence with `zustand/middleware/persist`)
 **Target Platform**: Mobile Web (PWA ready), Tablet/Desktop Responsive
-**Performance Goals**: 60fps scrolling, <100ms interaction latency
-**Constraints**: Offline-first (no backend), Mobile-first UX (44px targets)
+**Performance Goals**: 60fps scrolling, <100ms interaction latency, Dynamic Font Scaling
+**Constraints**: Offline-first, Mobile-first UX (44px targets), Persistence for custom entries
 
 ## Constitution Check
 

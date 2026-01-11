@@ -6,10 +6,7 @@ const TopNav = () => (
     <Box
         as="nav"
         bg="whiteAlpha.800"
-        backdropFilter="blur(10px)"
-        borderBottom="1px solid"
-        borderColor="gray.100"
-        color="teal.800"
+        _dark={{ bg: "blackAlpha.800", borderColor: "gray.800", color: "teal.200" }}
         py={4}
         px={6}
         position="sticky"
@@ -34,6 +31,7 @@ const BottomTabs = () => {
         <Flex
             as="nav"
             bg="whiteAlpha.900"
+            _dark={{ bg: "#1a1a1a", borderColor: "gray.800" }}
             backdropFilter="blur(20px)"
             borderTop="1px solid"
             borderColor="gray.100"
@@ -49,26 +47,34 @@ const BottomTabs = () => {
         >
             <Link to="/">
                 <VStack gap={1} p={2}>
-                    <Box p={1} borderRadius="xl" bg={isActive('/') ? 'teal.50' : 'transparent'} color={isActive('/') ? 'teal.500' : 'gray.400'}>
+                    <Box p={1} borderRadius="xl" bg={isActive('/') ? 'blue.50' : 'transparent'} color={isActive('/') ? 'blue.500' : 'gray.400'}>
                         <Text fontSize="xl">🏠</Text>
                     </Box>
-                    <Text fontSize="xs" fontWeight={isActive('/') ? 'bold' : 'normal'} color={isActive('/') ? 'teal.600' : 'gray.500'}>首頁</Text>
+                    <Text fontSize="xs" fontWeight={isActive('/') ? 'bold' : 'normal'} color={isActive('/') ? 'blue.600' : 'gray.500'}>首頁</Text>
                 </VStack>
             </Link>
-            <Link to="/quiz">
+            <Link to="/practice">
                 <VStack gap={1} p={2}>
-                    <Box p={1} borderRadius="xl" bg={isActive('/quiz') ? 'teal.50' : 'transparent'} color={isActive('/quiz') ? 'teal.500' : 'gray.400'}>
-                        <Text fontSize="xl">📝</Text>
+                    <Box p={1} borderRadius="xl" bg={isActive('/practice') ? 'blue.50' : 'transparent'} color={isActive('/practice') ? 'blue.500' : 'gray.400'}>
+                        <Text fontSize="xl">📖</Text>
                     </Box>
-                    <Text fontSize="xs" fontWeight={isActive('/quiz') ? 'bold' : 'normal'} color={isActive('/quiz') ? 'teal.600' : 'gray.500'}>測驗</Text>
+                    <Text fontSize="xs" fontWeight={isActive('/practice') ? 'bold' : 'normal'} color={isActive('/practice') ? 'blue.600' : 'gray.500'}>練習</Text>
                 </VStack>
             </Link>
             <Link to="/progress">
                 <VStack gap={1} p={2}>
-                    <Box p={1} borderRadius="xl" bg={isActive('/progress') ? 'teal.50' : 'transparent'} color={isActive('/progress') ? 'teal.500' : 'gray.400'}>
-                        <Text fontSize="xl">📊</Text>
+                    <Box p={1} borderRadius="xl" bg={isActive('/progress') ? 'blue.50' : 'transparent'} color={isActive('/progress') ? 'blue.500' : 'gray.400'}>
+                        <Text fontSize="xl">📈</Text>
                     </Box>
-                    <Text fontSize="xs" fontWeight={isActive('/progress') ? 'bold' : 'normal'} color={isActive('/progress') ? 'teal.600' : 'gray.500'}>統計</Text>
+                    <Text fontSize="xs" fontWeight={isActive('/progress') ? 'bold' : 'normal'} color={isActive('/progress') ? 'blue.600' : 'gray.500'}>進度</Text>
+                </VStack>
+            </Link>
+            <Link to="/settings">
+                <VStack gap={1} p={2}>
+                    <Box p={1} borderRadius="xl" bg={isActive('/settings') ? 'blue.50' : 'transparent'} color={isActive('/settings') ? 'blue.500' : 'gray.400'}>
+                        <Text fontSize="xl">⚙️</Text>
+                    </Box>
+                    <Text fontSize="xs" fontWeight={isActive('/settings') ? 'bold' : 'normal'} color={isActive('/settings') ? 'blue.600' : 'gray.500'}>設置</Text>
                 </VStack>
             </Link>
         </Flex>
@@ -83,6 +89,7 @@ const Sidebar = () => {
         <VStack
             as="aside"
             bg="whiteAlpha.600"
+            _dark={{ bg: "gray.900", borderColor: "gray.800" }}
             backdropFilter="blur(20px)"
             borderRight="1px solid"
             borderColor="whiteAlpha.400"
@@ -103,23 +110,31 @@ const Sidebar = () => {
                 <Box p={4} borderRadius="2xl" bg={isActive('/') ? 'white' : 'transparent'} transition="all 0.2s" shadow={isActive('/') ? 'md' : 'none'}>
                     <Flex align="center" gap={4}>
                         <Text fontSize="xl">🏠</Text>
-                        <Text fontWeight="bold" color={isActive('/') ? 'teal.700' : 'gray.500'}>首頁</Text>
+                        <Text fontWeight="bold" color={isActive('/') ? 'blue.700' : 'gray.500'}>首頁</Text>
                     </Flex>
                 </Box>
             </Link>
-            <Link to="/quiz">
-                <Box p={4} borderRadius="2xl" bg={isActive('/quiz') ? 'white' : 'transparent'} transition="all 0.2s" shadow={isActive('/quiz') ? 'md' : 'none'}>
+            <Link to="/practice">
+                <Box p={4} borderRadius="2xl" bg={isActive('/practice') ? 'white' : 'transparent'} transition="all 0.2s" shadow={isActive('/practice') ? 'md' : 'none'}>
                     <Flex align="center" gap={4}>
-                        <Text fontSize="xl">📝</Text>
-                        <Text fontWeight="bold" color={isActive('/quiz') ? 'teal.700' : 'gray.500'}>測驗</Text>
+                        <Text fontSize="xl">📖</Text>
+                        <Text fontWeight="bold" color={isActive('/practice') ? 'blue.700' : 'gray.500'}>練習</Text>
                     </Flex>
                 </Box>
             </Link>
             <Link to="/progress">
                 <Box p={4} borderRadius="2xl" bg={isActive('/progress') ? 'white' : 'transparent'} transition="all 0.2s" shadow={isActive('/progress') ? 'md' : 'none'}>
                     <Flex align="center" gap={4}>
-                        <Text fontSize="xl">📊</Text>
-                        <Text fontWeight="bold" color={isActive('/progress') ? 'teal.700' : 'gray.500'}>統計</Text>
+                        <Text fontSize="xl">📈</Text>
+                        <Text fontWeight="bold" color={isActive('/progress') ? 'blue.700' : 'gray.500'}>進度</Text>
+                    </Flex>
+                </Box>
+            </Link>
+            <Link to="/settings">
+                <Box p={4} borderRadius="2xl" bg={isActive('/settings') ? 'white' : 'transparent'} transition="all 0.2s" shadow={isActive('/settings') ? 'md' : 'none'}>
+                    <Flex align="center" gap={4}>
+                        <Text fontSize="xl">⚙️</Text>
+                        <Text fontWeight="bold" color={isActive('/settings') ? 'blue.700' : 'gray.500'}>設置</Text>
                     </Flex>
                 </Box>
             </Link>
@@ -136,7 +151,7 @@ export const AppShell = () => {
             direction="column"
             minH="100vh"
             bgGradient="linear(to-br, gray.50, teal.50, blue.50)"
-            color="gray.800"
+            _dark={{ bgGradient: "linear(to-br, gray.900, gray.800, #0a0a0a)", color: "white" }}
         >
             {/* Top Navigation (Mobile) */}
             {isMobile && <TopNav />}

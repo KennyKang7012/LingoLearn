@@ -64,23 +64,46 @@ Users have an optimized layout depending on their device size.
 2. **Given** a viewport 768px-1024px, **Then** the app shows a Sidebar + Main Content (2 cols).
 3. **Given** a viewport > 1024px, **Then** the app shows Sidebar + Content + Details Panel (3 cols).
 
+---
+
+### User Story 5 - System Theming (Priority: P2)
+
+Users can toggle between light and dark modes for a comfortable learning experience in different environments.
+
+**Acceptance Scenarios**:
+1. **Given** the user is on the Settings tab, **When** they toggle "Dark Mode", **Then** the entire application background and text colors invert appropriately.
+2. **Given** a selected theme, **When** the user restarts the app, **Then** their preference is remembered.
+
+---
+
+### User Story 6 - Administrator Word Management (Priority: P2)
+
+Administrators (or advanced users) can manually add new vocabulary to the local database.
+
+**Acceptance Scenarios**:
+1. **Given** the user is in the Admin Center (`/admin`), **When** they fill the word form and submit, **Then** the new word is added to the learning deck immediately.
+2. **Given** a manually added word, **When** the page refreshes, **Then** the word remains in the database.
+
 ## Requirements
 
 ### Functional Requirements
 
 - **FR-001**: System MUST provide a global **TopNav** displaying the current context and a linear progress bar.
 - **FR-002**: System MUST monitor viewport size and switch between **BottomTabs** (Mobile) and **Sidebar** (Tablet/Desktop) dynamically.
-- **FR-003**: Vocabulary module MUST support **virtual scrolling** for lists exceeding 50 items (Performance Constitution).
-- **FR-004**: System MUST store all progress (streak, quiz results) in **LocalStorage** (Offline Constitution).
-- **FR-005**: Quiz Timer MUST count down or up (tracking time per question) and stop on completion.
-- **FR-006**: App MUST use **Chakra UI** theming with the defined "Warm Blue-Green" palette.
-- **FR-007**: Touch targets MUST be at least 44px for all interactive elements (Constitution).
+- **FR-003**: Vocabulary module MUST support **virtual scrolling** for lists exceeding 50 items.
+- **FR-004**: System MUST store all progress (streak, quiz results, custom words) in **LocalStorage**.
+- **FR-005**: Quiz Timer MUST count down or up and stop on completion.
+- **FR-006**: App MUST use **Chakra UI** with Dark Mode support and persistent theme state.
+- **FR-007**: Touch targets MUST be at least 44px for all interactive elements.
+- **FR-008**: Vocabulary module MUST handle long words (e.g. >10 chars) using dynamic font scaling to prevent overflow.
+- **FR-009**: System MUST provide an **Admin Interface** for CRUD operations on the local vocabulary.
 
 ### Key Entities
 
-- **VocabularyCard**: `{ id, word, meaning, sentence, audioUrl (optional), difficultyLevel }`
-- **UserProgress**: `{ streakOfDay, dailyXP, learnedWordsCount, badges: [] }`
-- **QuizSession**: `{ id, timestamp, score, durationSeconds, answers: [{ questionId, isCorrect }] }`
+- **VocabularyCard**: `{ id, word, meaning, sentence, phonetic, category, difficulty }`
+- **UserProgress**: `{ streak, totalLearned, dailyGoal, dailyStats: Record<string, DailyStat> }`
+- **DailyStat**: `{ date, wordsLearned, timeSpent }`
+- **QuizSession**: `{ id, timestamp, score, correctCount, totalQuestions }`
 
 ## Success Criteria
 

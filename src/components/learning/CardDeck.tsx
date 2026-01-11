@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Box, Flex, Text, Button, VStack } from '@chakra-ui/react';
+import { Box, Flex, Text, Button, VStack, IconButton, HStack } from '@chakra-ui/react';
 import { motion, useAnimation } from 'framer-motion';
 import type { PanInfo } from 'framer-motion';
 import { FlashCard } from './FlashCard';
@@ -59,17 +59,21 @@ export const CardDeck = ({ cards, onSwipeRight, onSwipeLeft, onPlayAudio }: Card
     };
 
     return (
-        <Flex justify="center" align="center" direction="column" w="100%" h="100%" position="relative" overflow="hidden">
-            {/* Background/Next Card Hint */}
+        <Flex justify="center" align="center" direction="column" w="100%" h="100%" position="relative">
+            {/* Background Hint Card */}
             {index + 1 < cards.length && (
                 <Box
                     position="absolute"
                     w="90%"
-                    h="380px"
-                    bg="gray.100"
-                    borderRadius="xl"
+                    h="440px"
+                    bg="white"
+                    borderRadius="3xl"
                     zIndex={0}
                     top="20px"
+                    shadow="md"
+                    border="1px solid"
+                    borderColor="gray.50"
+                    opacity={0.5}
                 />
             )}
 
@@ -81,35 +85,61 @@ export const CardDeck = ({ cards, onSwipeRight, onSwipeLeft, onPlayAudio }: Card
                 animate={controls}
                 w="100%"
                 zIndex={1}
-                bg="transparent" // Wrapper should handle touch
             >
                 <FlashCard card={currentCard} onPlayAudio={onPlayAudio} />
             </MotionBox>
 
-            <Flex mt={8} gap={6}>
-                <Button
-                    size="lg"
-                    variant="outline"
-                    colorScheme="red"
-                    borderRadius="full"
-                    px={8}
-                    onClick={() => { onSwipeLeft?.(currentCard); setIndex(index + 1); }}
-                    _hover={{ bg: 'red.50', transform: 'scale(1.05)' }}
-                >
-                    <Text mr={2}>👈</Text> 困難
-                </Button>
-                <Button
-                    size="lg"
-                    variant="outline"
-                    colorScheme="green"
-                    borderRadius="full"
-                    px={8}
-                    onClick={() => { onSwipeRight?.(currentCard); setIndex(index + 1); }}
-                    _hover={{ bg: 'green.50', transform: 'scale(1.05)' }}
-                >
-                    簡單 <Text ml={2}>👉</Text>
-                </Button>
-            </Flex>
+            {/* Navigation Controls */}
+            <VStack mt={10} gap={6} w="100%">
+                <HStack gap={8}>
+                    <IconButton
+                        aria-label="Previous"
+                        variant="ghost"
+                        size="lg"
+                        borderRadius="full"
+                        border="1px solid"
+                        borderColor="blue.100"
+                        color="blue.500"
+                        bg="white"
+                        shadow="sm"
+                        disabled={index === 0}
+                        onClick={() => setIndex(index - 1)}
+                    >
+                        <Text fontSize="xl">←</Text>
+                    </IconButton>
+                    <IconButton
+                        aria-label="Shuffle"
+                        variant="ghost"
+                        size="lg"
+                        borderRadius="full"
+                        border="1px solid"
+                        borderColor="blue.100"
+                        color="blue.500"
+                        bg="white"
+                        shadow="sm"
+                    >
+                        <Text fontSize="xl">🔄</Text>
+                    </IconButton>
+                    <IconButton
+                        aria-label="Next"
+                        variant="ghost"
+                        size="lg"
+                        borderRadius="full"
+                        border="1px solid"
+                        borderColor="blue.100"
+                        color="blue.500"
+                        bg="white"
+                        shadow="sm"
+                        onClick={() => { onSwipeRight?.(currentCard); setIndex(index + 1); }}
+                    >
+                        <Text fontSize="xl">→</Text>
+                    </IconButton>
+                </HStack>
+
+                <Text fontSize="xs" color="gray.400" fontWeight="bold">
+                    ← 滑動切換單字 →
+                </Text>
+            </VStack>
         </Flex>
     );
 };

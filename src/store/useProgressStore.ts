@@ -11,11 +11,13 @@ interface ProgressActions {
     addXP: (amount: number) => void;
     markWordLearned: (wordId: string) => void;
     saveQuizResult: (score: number) => void;
+    setDailyGoal: (goal: number) => void;
 }
 
 const initialProgress: UserProgress = {
     streak: 0,
     totalLearned: 0,
+    dailyGoal: 10,
     lastLogin: new Date().toISOString(),
     dailyStats: {},
     badges: [],
@@ -61,17 +63,35 @@ export const useProgressStore = create<ProgressState & ProgressActions>()(
                 };
             }),
 
-            markWordLearned: () => set((state) => ({
-                progress: {
-                    ...state.progress,
-                    totalLearned: state.progress.totalLearned + 1,
-                }
-            })),
+            markWordLearned: () => set((state) => {
+                const today = getTodayISO();
+                const currentStats = state.progress.dailyStats[today] || { date: today, xp: 0, timeSpent: 0, wordsLearned: 0 };
+                return {
+                    progress: {
+                        ...state.progress,
+                        totalLearned: state.progress.totalLearned + 1,
+                        dailyStats: {
+                            ...state.progress.dailyStats,
+                            [today]: {
+                                ...currentStats,
+                                wordsLearned: (currentStats.wordsLearned || 0) + 1,
+                            }
+                        }
+                    }
+                };
+            }),
 
             saveQuizResult: () => {
                 // Just a placeholder for now to trigger updates
                 get().addXP(10);
-            }
+            },
+
+            setDailyGoal: (goal) => set((state) => ({
+                progress: {
+                    ...state.progress,
+                    dailyGoal: goal
+                }
+            }))
         }),
         {
             name: 'lingolearn-progress', // LocalStorage key

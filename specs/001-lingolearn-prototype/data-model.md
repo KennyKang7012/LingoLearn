@@ -12,7 +12,9 @@ Core learning unit.
 | `word` | `string` | The target word (e.g., "Apple") |
 | `meaning` | `string` | Translation/Definition |
 | `sentence` | `string` | Example sentence |
-| `difficulty` | `enum` | Easy, Medium, Hard (for spaced repetition future proofing) |
+| `phonetic` | `string` | IPA phonetic symbol |
+| `category` | `string` | Topic category (e.g., "Food") |
+| `difficulty` | `enum` | Easy, Medium, Hard |
 
 ### UserProgress
 
@@ -22,6 +24,7 @@ Tracks user engagement and mastery.
 |-------|------|-------------|
 | `streak` | `number` | Current consecutive days |
 | `totalLearned` | `number` | Total unique words mastered |
+| `dailyGoal` | `number` | Daily words target |
 | `dailyStats` | `Record<string, DailyStat>` | Keyed by ISO date (YYYY-MM-DD) |
 | `lastLogin` | `string` | ISO Date string |
 
@@ -33,6 +36,7 @@ Daily performance metrics.
 |-------|------|-------------|
 | `date` | `string` | ISO Date (YYYY-MM-DD) |
 | `xp` | `number` | Experience points earned today |
+| `wordsLearned`| `number`| Number of words learned today |
 | `timeSpent` | `number` | Seconds spent learning today |
 
 ### QuizSession

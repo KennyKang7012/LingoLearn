@@ -67,4 +67,15 @@
 - [x] T027 Performance Check (React DevTools) <!-- id: 126 -->
 - [x] T028 Code cleanup (remove unused imports/comments) <!-- id: 127 -->
 
+## Phase 8: Dark Mode, Admin Center & Vocabulary Expansion
+- [x] T029 Configure Chakra UI v3 for Dark Mode support with persistent state <!-- id: 149 -->
+- [x] T030 Expand mock vocabulary to 150+ realistic words with phonetic/category <!-- id: 150 -->
+- [x] T031 Implement AdminPage for manual word entry with Zustand persistence <!-- id: 151 -->
+- [x] T032 Connect Dark Mode toggle in SettingsPage using custom useColorMode hook <!-- id: 152 -->
+
+## Phase 9: UI Refinements & User Experience
+- [x] T033 Implement dynamic font scaling in FlashCard to prevent word overflow <!-- id: 157 -->
+- [x] T034 Standardize font size breakpoints for consistent visual display <!-- id: 160 -->
+- [x] T035 Enhance Dashboard interactivity for Category cards and "View All" <!-- id: 158 -->
+
 ## Notes
