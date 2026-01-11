@@ -25,6 +25,10 @@
   - 手機 (<768px)：單列全螢幕。
   - 平板 (768px-1024px)：兩列佈局 + 側邊導航。
   - 桌面 (>1024px)：三列佈局，展示更多詳細資訊。
+- **深色模式切換：**
+  - 支援系統跟隨或手動切換深色/淺色主題，具備持久化存儲功能。
+- **後台管理模組：**
+  - 提供 `/admin` 頁面，供管理員手動錄入單字，包含單字、釋義、例句、音標、分類與難度。
 
 ---
 
@@ -44,19 +48,23 @@
   - 引入 `framer-motion` 處理卡片翻轉與滑動手勢。
   - 使用 `react-window` 處理大量單字列表的虛擬滾動。
 - **資料模擬：**
-  - `vocabList`: `[{id, word, meaning, audio, sentence}]`
-  - `userProgress`: `{streak, totalLearned, dailyStats: []}`
+  - `vocabList`: `[{id, word, meaning, phonetic, category, difficulty, sentence}]`
+  - `userProgress`: `{streak, totalLearned, dailyGoal, dailyStats: []}`
   - `quizData`: `[{type, question, options, answer}]`
+- **持久化策略：**
+  - 使用 Zustand `persist` 中間件將使用者進度、主題設定與自定義單字儲存於 LocalStorage。
 
 ---
 
 ## 5. 任務 /tasks
 /tasks
-- [ ] **Phase 1: 基礎架構** - 初始化 Chakra UI Theme (藍綠配色) 與 App Shell (Nav/Tabs)。
-- [ ] **Phase 2: 單字模組** - 實作 Flashcard 組件，整合點擊翻轉與 Framer Motion 滑動。
-- [ ] **Phase 3: 練習模組** - 開發 Quiz 引擎，支援計時器、即時回饋與進度條。
-- [ ] **Phase 4: 進度系統** - 建立統計圖表 (Charts) 與 LocalStorage 持久化邏輯。
-- [ ] **Phase 5: 優化與細節** - 加入 Skeleton Loading、虛擬滾動與響應式斷點調校。
+- [x] **Phase 1: 基礎架構** - 初始化 Chakra UI Theme (藍綠配色) 與 App Shell (Nav/Tabs)。
+- [x] **Phase 2: 單字模組** - 實作 Flashcard 組件，整合點擊翻轉與 Framer Motion 滑動。
+- [x] **Phase 3: 練習模組** - 開發 Quiz 引擎，支援計時器、即時回饋與進度條。
+- [x] **Phase 4: 進度系統** - 建立統計圖表 (Charts) 與 LocalStorage 持久化邏輯。
+- [x] **Phase 5: 優化與細節** - 加入 Skeleton Loading、虛擬滾動與響應式斷點調校。
+- [x] **Phase 6: 進階功能** - 實作深色模式切換、150+ 單字擴充與管理員錄入中心。
+- [x] **Phase 7: UI 拋光** - 實作動態字體縮放、字體顯示一致化與儀表板互動增強。
 
 ---
 
