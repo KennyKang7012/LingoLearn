@@ -65,7 +65,8 @@ npm run preview
 ## 專案結構
 
 *   `src/components`: UI 元件 (Learning, Quiz, Layout, Profile)
-*   `src/pages`: 頁面元件 (Practice, Progress)
-*   `src/store`: 全域狀態管理 (Zustand)
-*   `src/hooks`: 自定義 Hooks (Audio, QuizEngine)
-*   `src/data`: 模擬資料 (Mock Data)
+*   `src/pages`: 核心頁面 (Dashboard, Practice, Progress, Admin, Settings)
+*   `src/store`: 全域狀態管理與 LocalStorage 持久化 (Zustand)
+*   `src/hooks`: 自定義功能鉤子 (ColorMode, Audio, QuizEngine)
+*   `src/data`: 精選單字庫 (Mock Data)
+*   `specs/`: 專案設計規範與實作計劃文件
